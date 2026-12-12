@@ -1,0 +1,7 @@
+databaseChangeLog:
+  - changeSet:
+      id: 3-data-products
+      author: Ravishankar
+      changes:
+        - sqlFile:
+            path: db/changelog/data-products.sql

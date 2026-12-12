@@ -22,11 +22,6 @@ public class CustomerController {
     private final CustomerMapper customerMapper;
     private final CustomerService customerService;
 
-//    @GetMapping
-//    public List<CustomerDTO> getAllCustomers() {
-//        return customerMapper.customersToCustomerDTOs(customerRepository.findAll());
-//    }
-
     @GetMapping
     public List<CustomerDTO> getCustomers(@RequestParam(required = false) String name) {
         return customerService.find(name);
