@@ -4,6 +4,7 @@ import com.example.store.dto.CustomerDTO;
 import com.example.store.entity.Customer;
 import com.example.store.mapper.CustomerMapper;
 import com.example.store.repository.CustomerRepository;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -30,9 +31,7 @@ public class CustomerService {
             String term = name.trim();
             // A substring of a single word can't contain whitespace,
             // so a multi-word term can never match.
-            customers = term.matches(".*\\s.*")
-                    ? List.of()
-                    : customerRepository.findByNameContainingIgnoreCase(term);
+            customers = term.matches(".*\\s.*") ? List.of() : customerRepository.findByNameContainingIgnoreCase(term);
         }
         return customerMapper.customersToCustomerDTOs(customers);
     }

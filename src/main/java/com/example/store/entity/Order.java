@@ -1,6 +1,7 @@
 package com.example.store.entity;
 
 import jakarta.persistence.*;
+
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
@@ -24,7 +25,8 @@ public class Order {
     private Customer customer;
 
     @ManyToMany
-    @JoinTable(name = "order_product",
+    @JoinTable(
+            name = "order_product",
             joinColumns = @JoinColumn(name = "order_id"),
             inverseJoinColumns = @JoinColumn(name = "product_id"))
     @OrderBy("id ASC")
@@ -32,7 +34,9 @@ public class Order {
     @ToString.Exclude
     private Set<Product> products = new LinkedHashSet<>();
 
-    public Set<Product> getProducts() { return products; }
+    public Set<Product> getProducts() {
+        return products;
+    }
 
     public void addProduct(Product product) {
         products.add(product);

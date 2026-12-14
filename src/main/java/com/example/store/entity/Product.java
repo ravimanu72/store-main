@@ -1,6 +1,7 @@
 package com.example.store.entity;
 
 import jakarta.persistence.*;
+
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
@@ -28,9 +29,19 @@ public class Product {
 
     protected Product() {}
 
-    public Product(String description) { this.description = description; }
+    public Product(String description) {
+        this.description = description;
+    }
 
-    public Long getId() { return id; }
-    public String getDescription() { return description; }
-    public Set<Order> getOrders() { return orders; }
+    public Long getId() {
+        return id;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public Set<Order> getOrders() {
+        return orders;
+    }
 }

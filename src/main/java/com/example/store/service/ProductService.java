@@ -6,6 +6,7 @@ import com.example.store.entity.Product;
 import com.example.store.exception.ProductNotFoundException;
 import com.example.store.mapper.ProductMapper;
 import com.example.store.repository.ProductRepository;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -35,7 +36,8 @@ public class ProductService {
 
     @Transactional(readOnly = true)
     public ProductDTO findById(Long id) {
-        return productRepository.findById(id)
+        return productRepository
+                .findById(id)
                 .map(productMapper::toDto)
                 .orElseThrow(() -> new ProductNotFoundException(List.of(id)));
     }

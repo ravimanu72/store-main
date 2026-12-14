@@ -1,8 +1,7 @@
 package com.example.store.repository;
 
-import com.example.store.entity.Order;
-
 import com.example.store.entity.Product;
+
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 
